@@ -146,19 +146,22 @@ data={};save();els.forEach(function(el){if(el.type==="checkbox")el.checked=false
 var dl=null,msg=document.getElementById("msg");
 function note(e){var c=e&&e.code;msg.textContent=c==="declined"?"":c==="host_unavailable"?"此環境無法儲存檔案，請改用瀏覽器開啟本頁後再儲存。":"儲存沒有成功，請再試一次。"}
 try{if(window.claude&&claude.use){claude.use("downloads").then(function(d){if(d){dl=d;document.getElementById("spdf").style.display="";document.getElementById("simg").style.display=""}}).catch(function(){})}}catch(e){}
-function render(){
+function render(colored){
 var W=1654,S=W/210,c=document.createElement("canvas");c.width=W;c.height=2339;var g=c.getContext("2d");
-var F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',INK="#3a2a22",RED="#b3261e",GOLD="#c8962e",LINE="#d9c7ad",MUTE="#8a7566";
+var F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+var dark=colored&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light";
+var P=colored?(dark?{bg:"#1d1714",card:"#2a211c",field:"#352a23",ink:"#f3e8da",mute:"#b3a090",red:"#ff8a80",gold:"#e0b04e",line:"#4a3b31"}:{bg:"#f6efe6",card:"#fffaf2",field:"#fff",ink:"#3a2a22",mute:"#8a7566",red:"#b3261e",gold:"#c8962e",line:"#e3d3bd"}):{bg:"#fff",card:null,field:"#fff",ink:"#3a2a22",mute:"#8a7566",red:"#b3261e",gold:"#c8962e",line:"#d9c7ad"};
+var INK=P.ink,RED=P.red,GOLD=P.gold,LINE=P.line,MUTE=P.mute;
 var V={};els.forEach(function(el){V[el.getAttribute("data-k")]=el.type==="checkbox"?el.checked:el.value});
 function mm(n){return n*S}
 function rr(x,y,w,h,r,fill,stroke,lw){g.beginPath();if(g.roundRect)g.roundRect(mm(x),mm(y),mm(w),mm(h),mm(r));else g.rect(mm(x),mm(y),mm(w),mm(h));if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=mm(lw||.3);g.stroke()}}
 function txt(t,x,y,size,color,align,weight){g.font=(weight||"400")+" "+mm(size)+"px "+F;g.fillStyle=color;g.textAlign=align||"left";g.textBaseline="top";g.fillText(t,mm(x),mm(y))}
 function wrap(t,w,size){g.font="400 "+mm(size)+"px "+F;var out=[];(t||"").split("\n").forEach(function(p){var l="";for(var i=0;i<p.length;i++){var n=l+p[i];if(g.measureText(n).width>mm(w)&&l){out.push(l);l=p[i]}else l=n}out.push(l)});return out}
-function box(x,y,w,h,t){rr(x,y,w,h,1.5,"#fff",LINE,.3);var s=3.8,L;for(;;){L=wrap(t,w-4,s);if(L.length*s*1.45<=h-1.5||s<=2.4)break;s-=.2}L.forEach(function(l,i){txt(l,x+2,y+1+i*s*1.45,s,INK)})}
+function box(x,y,w,h,t){rr(x,y,w,h,1.5,P.field,LINE,.3);var s=3.8,L;for(;;){L=wrap(t,w-4,s);if(L.length*s*1.45<=h-1.5||s<=2.4)break;s-=.2}L.forEach(function(l,i){txt(l,x+2,y+1+i*s*1.45,s,INK)})}
 function fld(label,x,y,w,h,k){txt(label,x,y,3,MUTE);box(x,y+4,w,h,V[k])}
 function h2(t,y){g.fillStyle=GOLD;g.fillRect(mm(17),mm(y),mm(.9),mm(5));txt(t,19,y+.3,4.2,RED,"left","700")}
-g.fillStyle="#fff";g.fillRect(0,0,W,2339);
-rr(8,8,194,281,5,null,GOLD,.8);rr(10.5,10.5,189,276,4,null,LINE,.3);
+g.fillStyle=P.bg;g.fillRect(0,0,W,2339);
+rr(8,8,194,281,5,P.card,GOLD,.8);rr(10.5,10.5,189,276,4,null,LINE,.3);
 if("letterSpacing" in g)g.letterSpacing=mm(2)+"px";
 txt("2027 願望卡",105+1,15,11,RED,"center","700");
 if("letterSpacing" in g)g.letterSpacing="0px";
@@ -169,7 +172,7 @@ h2("增員與團隊",75);fld("增員人數",17,81,40,8,"rec");fld("我想怎麼�
 h2("我的成長計畫",96);fld("想學的專業、課程、證照或習慣",17,102,176,28,"grow");
 h2("生活與家庭",134);fld("健康／家庭／旅行願望",17,140,86,24,"life");fld("達成後，送給自己的禮物",107,140,86,24,"gift");
 h2("三個一定要做到的事",168);
-[1,2,3].forEach(function(i){var y=174+(i-1)*9;rr(17,y+.5,6,6,1,"#fff",RED,.4);if(V["c"+i])txt("✓",17.6,y-.2,5.4,RED,"left","700");box(25,y,168,7.5,V["t"+i])});
+[1,2,3].forEach(function(i){var y=174+(i-1)*9;rr(17,y+.5,6,6,1,P.field,RED,.4);if(V["c"+i])txt("✓",17.6,y-.2,5.4,RED,"left","700");box(25,y,168,7.5,V["t"+i])});
 h2("可能的阻礙，與我的對策",202);box(17,208,176,26,V.obs);
 txt("給明年自己的一句話",17,238,3,MUTE);box(17,242,176,14,V.say);
 fld("簽名",17,260,86,10,"sign");fld("日期",107,260,86,10,"date");
@@ -188,7 +191,7 @@ var x=len,t="xref\n0 6\n0000000000 65535 f \n";for(var i=1;i<=5;i++)t+=("0000000
 add(t+"trailer<</Size 6/Root 1 0 R>>\nstartxref\n"+x+"\n%%EOF");
 var out=new Uint8Array(len),p=0;parts.forEach(function(b){out.set(b,p);p+=b.length});return out}
 function doSave(kind){if(!dl)return;msg.textContent="";
-var c=render(),nm=(document.getElementById("name").value||"").trim(),fn="2027願望卡"+(nm?"-"+nm:"");
+var c=render(kind==="png"),nm=(document.getElementById("name").value||"").trim(),fn="2027願望卡"+(nm?"-"+nm:"");
 c.toBlob(function(b){if(!b)return;
 if(kind==="png"){dl.save({filename:fn+".png",data:b}).catch(note)}
 else b.arrayBuffer().then(function(ab){dl.save({filename:fn+".pdf",data:pdf(new Uint8Array(ab),c.width,c.height)}).catch(note)})
