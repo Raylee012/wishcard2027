@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 年度願望卡</title>
+<style>
+:root{--bg:#f6efe6;--card:#fffaf2;--ink:#3a2a22;--mute:#8a7566;--red:#b3261e;--gold:#c8962e;--line:#e3d3bd;--field:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1714;--card:#2a211c;--ink:#f3e8da;--mute:#b3a090;--red:#ff8a80;--gold:#e0b04e;--line:#4a3b31;--field:#352a23}}
+:root[data-theme="dark"]{--bg:#1d1714;--card:#2a211c;--ink:#f3e8da;--mute:#b3a090;--red:#ff8a80;--gold:#e0b04e;--line:#4a3b31;--field:#352a23}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 40px}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:22px 20px;box-shadow:0 6px 24px rgba(0,0,0,.12);position:relative}
+.card:before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:13px;pointer-events:none}
+h1{margin:0;text-align:center;color:var(--red);font-size:1.9rem;letter-spacing:.35em;padding-left:.35em}
+.sub{text-align:center;color:var(--mute);font-size:.95rem;margin:4px 0 18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+textarea{resize:vertical;min-height:64px}
+.sec{margin-top:16px}
+.sec h2{font-size:1.05rem;margin:0 0 8px;color:var(--red);border-left:4px solid var(--gold);padding-left:8px}
+.goal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.ck{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.ck input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--red)}
+.ck input[type=text]{flex:1}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.quote{margin-top:16px;text-align:center}
+.quote textarea{text-align:center;min-height:56px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;background:var(--red);color:#fff}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (max-width:560px){.row,.foot{grid-template-columns:1fr}.goal{grid-template-columns:1fr}h1{font-size:1.5rem}}
+@page{size:A4 portrait;margin:8mm}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#fff;color:#000}
+:root{padding:0}
+.btns{display:none}
+.wrap{max-width:none;margin:0;padding:0}
+.card{width:100%;height:279mm;display:flex;flex-direction:column;box-shadow:none;background:#fff;padding:7mm 9mm;overflow:hidden;break-inside:avoid;page-break-after:avoid}
+.card:before{inset:2.5mm}
+h1{font-size:24pt}
+.sub{margin:0 0 1.5mm;font-size:9.5pt}
+.sec{margin-top:2.5mm}
+.sec h2{font-size:11pt;margin-bottom:1.5mm}
+label{font-size:8.5pt;margin-bottom:.8mm}
+input,textarea{font-size:10.5pt;line-height:1.45;padding:1.2mm 2.5mm}
+.goal,.row,.foot{gap:2.5mm}
+.ck{margin-bottom:1.5mm}
+.ck input[type=checkbox]{width:16px;height:16px}
+.sec.g{flex:1 1 0;display:flex;flex-direction:column;min-height:0}
+.sec.g.big{flex:1.5 1 0}
+.sec.g>textarea{flex:1 1 0;min-height:0}
+.sec.g .row{flex:1 1 0;min-height:0}
+.sec.g .row>div{display:flex;flex-direction:column;min-height:0}
+.sec.g .row textarea{flex:1 1 0;min-height:0}
+textarea{resize:none;overflow:hidden}
+input,textarea{background:#fff}
+.quote{margin-top:2.5mm}
+.quote textarea{min-height:11mm;height:11mm}
+.foot{margin-top:2.5mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card" id="card">
+<h1>2027 願望卡</h1>
+<p class="sub">寫下來，才會發生。把明年的目標，一筆一筆許下。</p>
+
+<div class="row">
+<div><label for="name">姓名</label><input id="name" data-k="name"></div>
+<div><label for="kw">我的年度關鍵字</label><input id="kw" data-k="kw" placeholder="例：突破、穩定、深耕"></div>
+</div>
+
+<div class="sec"><h2>業績目標</h2>
+<div class="goal">
+<div><label for="fyc">全年 FYC</label><input id="fyc" data-k="fyc" placeholder="萬元"></div>
+<div><label for="cases">全年件數</label><input id="cases" data-k="cases" placeholder="件"></div>
+<div><label for="mdrt">想達成的榮譽／資格</label><input id="mdrt" data-k="mdrt" placeholder="例：MDRT"></div>
+</div></div>
+
+<div class="sec"><h2>增員與團隊</h2>
+<div class="goal">
+<div><label for="rec">增員人數</label><input id="rec" data-k="rec" placeholder="人"></div>
+<div style="grid-column:span 2"><label for="team">我想怎麼帶／怎麼合作</label><input id="team" data-k="team"></div>
+</div></div>
+
+<div class="sec g big"><h2>我的成長計畫</h2>
+<label for="grow">想學的專業、課程、證照或習慣</label>
+<textarea id="grow" data-k="grow"></textarea></div>
+
+<div class="sec g"><h2>生活與家庭</h2>
+<div class="row">
+<div><label for="life">健康／家庭／旅行願望</label><textarea id="life" data-k="life"></textarea></div>
+<div><label for="gift">達成後，我要送給自己的禮物</label><textarea id="gift" data-k="gift"></textarea></div>
+</div></div>
+
+<div class="sec"><h2>三個一定要做到的事</h2>
+<div class="ck"><input type="checkbox" data-k="c1"><input type="text" data-k="t1" aria-label="目標一" placeholder="1."></div>
+<div class="ck"><input type="checkbox" data-k="c2"><input type="text" data-k="t2" aria-label="目標二" placeholder="2."></div>
+<div class="ck"><input type="checkbox" data-k="c3"><input type="text" data-k="t3" aria-label="目標三" placeholder="3."></div>
+</div>
+
+<div class="sec g big"><h2>可能的阻礙，與我的對策</h2>
+<textarea id="obs" data-k="obs"></textarea></div>
+
+<div class="quote"><label for="say">給明年自己的一句話</label>
+<textarea id="say" data-k="say"></textarea></div>
+
+<div class="foot">
+<div><label for="sign">簽名</label><input id="sign" data-k="sign"></div>
+<div><label for="date">日期</label><input id="date" type="date" data-k="date"></div>
+</div>
+
+<div class="btns">
+<button id="spdf" style="display:none">存成 PDF（A4）</button>
+<button id="simg" class="alt" style="display:none">存成圖片</button>
+<button id="print" class="alt">列印</button>
+<span id="msg" style="width:100%;text-align:center;font-size:.85rem;color:var(--mute)"></span>
+<button id="clear" class="alt">清空重寫</button>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var KEY="wishcard2027",els=document.querySelectorAll("[data-k]"),data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){data={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+els.forEach(function(el){
+var k=el.getAttribute("data-k");
+if(el.type==="checkbox"){el.checked=!!data[k];el.addEventListener("change",function(){data[k]=el.checked;save()})}
+else{if(data[k])el.value=data[k];el.addEventListener("input",function(){data[k]=el.value;save()})}
+});
+document.getElementById("print").onclick=function(){
+try{window.print()}catch(e){}};
+document.getElementById("clear").onclick=function(){
+if(!confirm("確定要清空所有內容嗎？"))return;
+data={};save();els.forEach(function(el){if(el.type==="checkbox")el.checked=false;else el.value=""})};
+
+var dl=null,msg=document.getElementById("msg");
+function note(e){var c=e&&e.code;msg.textContent=c==="declined"?"":c==="host_unavailable"?"此環境無法儲存檔案，請改用瀏覽器開啟本頁後再儲存。":"儲存沒有成功，請再試一次。"}
+try{if(window.claude&&claude.use){claude.use("downloads").then(function(d){if(d){dl=d;document.getElementById("spdf").style.display="";document.getElementById("simg").style.display=""}}).catch(function(){})}}catch(e){}
+function render(){
+var W=1654,S=W/210,c=document.createElement("canvas");c.width=W;c.height=2339;var g=c.getContext("2d");
+var F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',INK="#3a2a22",RED="#b3261e",GOLD="#c8962e",LINE="#d9c7ad",MUTE="#8a7566";
+var V={};els.forEach(function(el){V[el.getAttribute("data-k")]=el.type==="checkbox"?el.checked:el.value});
+function mm(n){return n*S}
+function rr(x,y,w,h,r,fill,stroke,lw){g.beginPath();if(g.roundRect)g.roundRect(mm(x),mm(y),mm(w),mm(h),mm(r));else g.rect(mm(x),mm(y),mm(w),mm(h));if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=mm(lw||.3);g.stroke()}}
+function txt(t,x,y,size,color,align,weight){g.font=(weight||"400")+" "+mm(size)+"px "+F;g.fillStyle=color;g.textAlign=align||"left";g.textBaseline="top";g.fillText(t,mm(x),mm(y))}
+function wrap(t,w,size){g.font="400 "+mm(size)+"px "+F;var out=[];(t||"").split("\n").forEach(function(p){var l="";for(var i=0;i<p.length;i++){var n=l+p[i];if(g.measureText(n).width>mm(w)&&l){out.push(l);l=p[i]}else l=n}out.push(l)});return out}
+function box(x,y,w,h,t){rr(x,y,w,h,1.5,"#fff",LINE,.3);var s=3.8,L;for(;;){L=wrap(t,w-4,s);if(L.length*s*1.45<=h-1.5||s<=2.4)break;s-=.2}L.forEach(function(l,i){txt(l,x+2,y+1+i*s*1.45,s,INK)})}
+function fld(label,x,y,w,h,k){txt(label,x,y,3,MUTE);box(x,y+4,w,h,V[k])}
+function h2(t,y){g.fillStyle=GOLD;g.fillRect(mm(17),mm(y),mm(.9),mm(5));txt(t,19,y+.3,4.2,RED,"left","700")}
+g.fillStyle="#fff";g.fillRect(0,0,W,2339);
+rr(8,8,194,281,5,null,GOLD,.8);rr(10.5,10.5,189,276,4,null,LINE,.3);
+if("letterSpacing" in g)g.letterSpacing=mm(2)+"px";
+txt("2027 願望卡",105+1,15,11,RED,"center","700");
+if("letterSpacing" in g)g.letterSpacing="0px";
+txt("寫下來，才會發生。把明年的目標，一筆一筆許下。",105,30,3.4,MUTE,"center");
+fld("姓名",17,37,86,9,"name");fld("我的年度關鍵字",107,37,86,9,"kw");
+h2("業績目標",54);fld("全年 FYC（萬元）",17,60,56,8,"fyc");fld("全年件數",76,60,56,8,"cases");fld("榮譽／資格",135,60,58,8,"mdrt");
+h2("增員與團隊",75);fld("增員人數",17,81,40,8,"rec");fld("我想怎麼帶／怎麼合作",60,81,133,8,"team");
+h2("我的成長計畫",96);fld("想學的專業、課程、證照或習慣",17,102,176,28,"grow");
+h2("生活與家庭",134);fld("健康／家庭／旅行願望",17,140,86,24,"life");fld("達成後，送給自己的禮物",107,140,86,24,"gift");
+h2("三個一定要做到的事",168);
+[1,2,3].forEach(function(i){var y=174+(i-1)*9;rr(17,y+.5,6,6,1,"#fff",RED,.4);if(V["c"+i])txt("✓",17.6,y-.2,5.4,RED,"left","700");box(25,y,168,7.5,V["t"+i])});
+h2("可能的阻礙，與我的對策",202);box(17,208,176,26,V.obs);
+txt("給明年自己的一句話",17,238,3,MUTE);box(17,242,176,14,V.say);
+fld("簽名",17,260,86,10,"sign");fld("日期",107,260,86,10,"date");
+return c}
+function pdf(jpg,w,h){
+var enc=new TextEncoder(),parts=[],len=0,o=[];
+function add(x){var b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length}
+add("%PDF-1.4\n");
+o[1]=len;add("1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n");
+o[2]=len;add("2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n");
+o[3]=len;add("3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 5 0 R>>>>/Contents 4 0 R>>endobj\n");
+var cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+o[4]=len;add("4 0 obj<</Length "+cs.length+">>stream\n"+cs+"\nendstream endobj\n");
+o[5]=len;add("5 0 obj<</Type/XObject/Subtype/Image/Width "+w+"/Height "+h+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+jpg.length+">>stream\n");add(jpg);add("\nendstream endobj\n");
+var x=len,t="xref\n0 6\n0000000000 65535 f \n";for(var i=1;i<=5;i++)t+=("0000000000"+o[i]).slice(-10)+" 00000 n \n";
+add(t+"trailer<</Size 6/Root 1 0 R>>\nstartxref\n"+x+"\n%%EOF");
+var out=new Uint8Array(len),p=0;parts.forEach(function(b){out.set(b,p);p+=b.length});return out}
+function doSave(kind){if(!dl)return;msg.textContent="";
+var c=render(),nm=(document.getElementById("name").value||"").trim(),fn="2027願望卡"+(nm?"-"+nm:"");
+c.toBlob(function(b){if(!b)return;
+if(kind==="png"){dl.save({filename:fn+".png",data:b}).catch(note)}
+else b.arrayBuffer().then(function(ab){dl.save({filename:fn+".pdf",data:pdf(new Uint8Array(ab),c.width,c.height)}).catch(note)})
+},kind==="png"?"image/png":"image/jpeg",.92)}
+if(!(window.claude&&claude.use)){
+dl={save:function(r){return new Promise(function(res){
+var t=/\.pdf$/.test(r.filename)?"application/pdf":"image/png";
+var b=new Blob([r.data],{type:t}),a=document.createElement("a");
+a.href=URL.createObjectURL(b);a.download=r.filename;document.body.appendChild(a);a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);res({status:"saved"})})}};
+document.getElementById("spdf").style.display="";document.getElementById("simg").style.display="";
+}
+document.getElementById("spdf").onclick=function(){doSave("pdf")};
+document.getElementById("simg").onclick=function(){doSave("png")};
+})();
+</script>
+</body>
+</html>
